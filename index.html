@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>📝 My Notes</h1>
+                <div class="header-controls">
+                    <select id="sortSelect" class="sort-select">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                    </select>
+                    <button id="darkModeToggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+                </div>
+            </div>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="🔍 Search notes..." class="search-input">
+            </div>
+        </header>
+
+        <main>
+            <div id="emptyState" class="empty-state">
+                <div class="empty-illustration">📋</div>
+                <h2>No notes yet</h2>
+                <p>Click the + button to create your first note</p>
+            </div>
+            <div id="notesGrid" class="notes-grid"></div>
+        </main>
+
+        <button id="addNoteBtn" class="fab" aria-label="Add note">+</button>
+    </div>
+
+    <div id="noteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">New Note</h2>
+                <button id="closeModal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="noteTitle" placeholder="Note title..." class="note-input">
+                <textarea id="noteContent" placeholder="Start typing..." class="note-textarea"></textarea>
+                <div class="note-footer">
+                    <div class="color-picker">
+                        <button class="color-btn" data-color="#fff" style="background: #fff"></button>
+                        <button class="color-btn" data-color="#ffe4e1" style="background: #ffe4e1"></button>
+                        <button class="color-btn" data-color="#e1f5ff" style="background: #e1f5ff"></button>
+                        <button class="color-btn" data-color="#e8f5e9" style="background: #e8f5e9"></button>
+                        <button class="color-btn" data-color="#fff9c4" style="background: #fff9c4"></button>
+                        <button class="color-btn" data-color="#f3e5f5" style="background: #f3e5f5"></button>
+                    </div>
+                    <span id="charCounter" class="char-counter">0 characters</span>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                <button id="saveNoteBtn" class="btn btn-primary">Save Note</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirmModal" class="modal">
+        <div class="modal-content confirm-modal">
+            <h3>Delete Note?</h3>
+            <p>This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="cancelDelete" class="btn btn-secondary">Cancel</button>
+                <button id="confirmDelete" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
